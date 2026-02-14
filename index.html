@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz San Valentín, Mi amor!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Open+Sans&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient to bottom right, #8b22b4, #ee9ca7); /* Fondo suave */
+            color: #333;
+            overflow-x: hidden; /* Evitar scroll horizontal por los corazones */
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d81b60; /* Rosa fuerte */
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            padding: 20px;
+            max-width: 1200px;
+            width: 90%;
+            justify-content: center;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            transition: transform 0.6s;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card-front {
+            background-color: #ffccbc; /* Color de sobre */
+            color: #880e4f;
+            font-weight: bold;
+            font-size: 1.5em;
+            border-radius: 15px;
+            transform: rotateY(0deg);
+        }
+
+        .card-back {
+            background-color: #fce4ec; /* Color de contenido */
+            color: #4a148c;
+            border-radius: 15px;
+            transform: rotateY(180deg);
+            display: none; /* Oculto inicialmente */
+        }
+
+        .card.flipped .card-front {
+            transform: rotateY(180deg);
+        }
+
+        .card.flipped .card-back {
+            transform: rotateY(0deg);
+            display: flex;
+        }
+
+        .card-back img {
+            max-width: 80%;
+            max-height: 120px; /* Ajusta esto si tus imágenes son muy grandes */
+            border-radius: 8px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            object-fit: cover;
+        }
+
+        .card-back p {
+            font-size: 1.1em;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .mood-button-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        #moodButton {
+            background-color: #e91e63; /* Rosa para el botón */
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        #moodButton:hover {
+            background-color: #d81b60;
+            transform: translateY(-3px);
+        }
+
+        #moodMessage {
+            margin-top: 20px;
+            font-size: 1.3em;
+            color: #c2185b; /* Rosa oscuro */
+            font-weight: bold;
+            min-height: 1.5em; /* Para evitar que salte el diseño */
+        }
+
+        /* Estilos para los corazones que caen */
+        .heart {
+            position: absolute;
+            font-size: 20px; /* Tamaño del corazón */
+            color: #ff79b0; /* Color del corazón */
+            animation: fall linear infinite;
+            pointer-events: none; /* Para que no interfieran con los clics */
+            z-index: -1; /* Detrás del contenido */
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) translateX(var(--translateX));
+                opacity: 0;
+            }
+        }
+
+        /* Media Queries para responsividad */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5em;
+                margin-bottom: 30px;
+            }
+            .grid-container {
+                grid-template-columns: 1fr; /* Una columna en móviles */
+            }
+            .card {
+                min-height: 200px;
+            }
+            .card-front {
+                font-size: 1.2em;
+            }
+            .card-back p {
+                font-size: 1em;
+            }
+            #moodButton {
+                padding: 12px 25px;
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="heart-container"></div> <h1>¡Feliz San Valentín, bizcochito!</h1>
+    <p style="font-size: 1.2em; text-align: center; max-width: 700px; margin-bottom: 30px;">
+        Aquí tienes 10 cosas (¡entre millones!) que amo de ti. Haz clic en cada sobre para descubrir una razón especial y un pequeño recuerdo.
+    </p>
+
+    <div class="grid-container" id="loveReasonsGrid">
+        </div>
+
+    <div class="mood-button-container">
+        <button id="moodButton">Presióname para un cumplido sorpresa</button>
+        <p id="moodMessage"></p>
+    </div>
+
+    <script>
+        const reasons = [
+            {
+                title: "Tu sonrisa",
+                message: "Amo la forma en que tu sonrisa ilumina mi día, incluso los más grises. Es contagiosa y hermosa.",
+                
+            },
+            {
+                title: "Tu inteligencia",
+                message: "Me encanta cómo siempre tienes algo interesante que decir y cómo me desafías a ver el mundo de otra manera.",
+                
+            },
+            {
+                title: "Tu bondad",
+                message: "Tu corazón es tan grande y siempre buscas ayudar a los demás. Eso me inspira cada día.",
+              
+            },
+            {
+                title: "Tu sentido del humor",
+                message: "Nunca hay un momento aburrido contigo. Tus chistes (y a veces tus caras) me hacen reír sin parar.",
+                
+            },
+            {
+                title: "Tu pasión",
+                message: "Verte dedicada a tus sueños y a lo que te apasiona es increíble. Admiro tu fuerza y tu enfoque.",
+               
+            },
+            {
+                title: "Tu compañía",
+                message: "No importa lo que hagamos, desde un viaje hasta quedarnos en casa, tu compañía lo hace especial.",
+              
+            },
+            {
+                title: "Tu voz",
+                message: "Tu voz es música para mis oídos. Podría escucharte hablar durante horas, y a veces lo hago.",
+              
+            },
+            {
+                title: "Tus abrazos",
+                message: "No hay lugar más seguro y cálido que tus brazos. Siempre me siento en casa cuando me abrazas.",
+                
+            },
+            {
+                title: "Tu resiliencia",
+                message: "Has superado tantos desafíos con una fuerza admirable. Siempre me recuerdas lo fuerte que eres.",
+                
+            },
+            {
+                title: "Simplemente tú",
+                message: "Amo cada pequeña peculiaridad, cada detalle que te hace única y la persona maravillosa que eres.",
+               
+            }
+        ];
+
+        const compliments = [
+            "Eres el amor de mi vida.",
+            "Cada día contigo es un regalo.",
+            "Iluminas mi mundo.",
+            "Eres perfecta tal como eres.",
+            "Mi corazón es tuyo, hoy y siempre.",
+            "Eres mi persona favorita en el mundo.",
+            "Nunca dejo de pensar en ti.",
+            "Eres increíblemente hermosa/o.",
+            "Me haces la persona más feliz.",
+            "Contigo, todo es mejor."
+        ];
+
+        const gridContainer = document.getElementById('loveReasonsGrid');
+
+        // Generar las tarjetas dinámicamente
+        reasons.forEach((reason, index) => {
+            const card = document.createElement('div');
+            card.classList.add('card');
+            card.innerHTML = `
+                <div class="card-front">
+                    Sobre #${index + 1}
+                </div>
+                <div class="card-back">
+                    <h3>${reason.title}</h3>
+                    <p>${reason.message}</p>
+                </div>
+            `;
+            card.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+                // Asegurar que solo una tarjeta esté abierta a la vez
+                document.querySelectorAll('.card.flipped').forEach(otherCard => {
+                    if (otherCard !== card) {
+                        otherCard.classList.remove('flipped');
+                    }
+                });
+            });
+            gridContainer.appendChild(card);
+        });
+
+        // Botón de ánimo
+        const moodButton = document.getElementById('moodButton');
+        const moodMessage = document.getElementById('moodMessage');
+        moodButton.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * compliments.length);
+            moodMessage.textContent = compliments[randomIndex];
+        });
+
+        // Lluvia de corazones
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '❤️'; // Unicode heart
+            document.body.appendChild(heart);
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's'; // 3 to 5 seconds
+            heart.style.animationDelay = Math.random() * 2 + 's'; // Delay for staggered effect
+            heart.style.fontSize = Math.random() * 15 + 10 + 'px'; // 10 to 25px
+            heart.style.setProperty('--translateX', (Math.random() - 0.5) * 50 + 'px'); // Slight horizontal drift
+
+            heart.addEventListener('animationend', () => {
+                heart.remove();
+            });
+        }
+
+        setInterval(createHeart, 300); // Crea un corazón cada 300ms (ajusta para más o menos)
+
+    </script>
+</body>
+</html>
